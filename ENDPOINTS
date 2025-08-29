@@ -1,0 +1,17 @@
+http://localhost:8080/s3/upload
+
+curl --location 'http://localhost:8080/s3/upload' \
+--form 'file=@"/C:/Users/Mouneesh/Pictures/beesu_venkat_diploma_cert.jpg"'
+
+Uploaded beesu_venkat_diploma_cert.jpg!
+
+
+http://localhost:8080/s3/download?key=DL_receipt.jpg
+
+curl --location 'http://localhost:8080/s3/download?key=DL_receipt.jpg'
+
+
+http://localhost:8080/s3/list
+
+curl --location --request GET 'http://localhost:8080/s3/list' \
+--form 'file=@"/path/to/file"'

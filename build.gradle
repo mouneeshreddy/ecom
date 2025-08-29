@@ -38,7 +38,13 @@ dependencies {
 	implementation "software.amazon.awssdk:sts"
 	// add other AWS services as needed
 	implementation 'software.amazon.awssdk:s3:2.25.65' // latest v2 SDK
+	implementation 'software.amazon.awssdk:dynamodb' //AWS DB
+	implementation 'software.amazon.awssdk:dynamodb-enhanced' //AWS DB
 
+
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
 
 
 }

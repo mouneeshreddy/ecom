@@ -1,0 +1,61 @@
+🟢 Core Modules & Functions
+1️⃣ Products
+
+GET /products → list all products
+
+GET /products/{id} → get single product
+
+POST /products → add new product
+
+
+PUT /products/{id} → update product details
+
+DELETE /products/{id} → remove product
+
+📦 Fields you might store: name, description, price, stock, category, imageUrl
+
+2️⃣ Categories
+
+GET /categories → list all categories
+
+POST /categories → add new category
+
+GET /categories/{id}/products → products under a category
+
+3️⃣ Users (Basic Authentication / Registration)
+
+POST /users/register → create new user
+
+POST /users/login → login (later add JWT)
+
+GET /users/{id} → user profile
+
+4️⃣ Cart
+
+POST /cart/{userId}/items → add product to cart
+
+GET /cart/{userId} → get cart items
+
+PUT /cart/{userId}/items/{itemId} → update quantity
+
+DELETE /cart/{userId}/items/{itemId} → remove from cart
+
+5️⃣ Orders
+
+POST /orders → create new order (from cart)
+
+GET /orders/{userId} → list user’s orders
+
+GET /orders/{orderId} → order details
+
+6️⃣ File Uploads (you already started with S3 ✅)
+
+POST /files/upload → upload image (e.g., product photo)
+
+GET /files/{filename} → download image
+
+Store the returned S3 URL in the product’s imageUrl.
+
+7️⃣ Search & Filters (Optional, but useful)
+
+GET /products?name=shirt&minPrice=20&maxPrice=100&category=clothing

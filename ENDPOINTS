@@ -1,17 +1,167 @@
-http://localhost:8080/s3/upload
+# E-Commerce Products API
 
-curl --location 'http://localhost:8080/s3/upload' \
---form 'file=@"/C:/Users/Mouneesh/Pictures/beesu_venkat_diploma_cert.jpg"'
+This document provides details about the **Products API** endpoints for the E-Commerce backend.
 
-Uploaded beesu_venkat_diploma_cert.jpg!
+---
 
+## Base URL
 
-http://localhost:8080/s3/download?key=DL_receipt.jpg
+```
+http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products
+```
 
-curl --location 'http://localhost:8080/s3/download?key=DL_receipt.jpg'
+> Replace `<YOUR_SERVER_IP_OR_DOMAIN>` with your deployed server or `localhost:8080` for local testing.
 
+---
 
-http://localhost:8080/s3/list
+## Endpoints
 
-curl --location --request GET 'http://localhost:8080/s3/list' \
---form 'file=@"/path/to/file"'
+### 1️⃣ Get All Products
+
+**URL:**
+```
+GET /api/products
+```
+
+**cURL:**
+```bash
+curl -X GET http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products
+```
+
+**Sample Response:**
+```json
+[
+  {
+    "id": "1",
+    "name": "Laptop",
+    "description": "Gaming laptop",
+    "price": 1200.0,
+    "stockQuantity": 10
+  },
+  {
+    "id": "2",
+    "name": "Phone",
+    "description": "Smartphone",
+    "price": 800.0,
+    "stockQuantity": 25
+  }
+]
+```
+
+---
+
+### 2️⃣ Get Product by ID
+
+**URL:**
+```
+GET /api/products/{id}
+```
+
+**cURL:**
+```bash
+curl -X GET http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products/1
+```
+
+**Sample Response:**
+```json
+{
+  "id": "1",
+  "name": "Laptop",
+  "description": "Gaming laptop",
+  "price": 1200.0,
+  "stockQuantity": 10
+}
+```
+
+---
+
+### 3️⃣ Create a New Product
+
+**URL:**
+```
+POST /api/products
+```
+
+**cURL:**
+```bash
+curl -X POST http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "Headphones",
+        "description": "Wireless headphones",
+        "price": 150.0,
+        "stockQuantity": 50
+      }'
+```
+
+**Sample Response:**
+```json
+{
+  "id": "3",
+  "name": "Headphones",
+  "description": "Wireless headphones",
+  "price": 150.0,
+  "stockQuantity": 50
+}
+```
+
+---
+
+### 4️⃣ Update Product
+
+**URL:**
+```
+PUT /api/products/{id}
+```
+
+**cURL:**
+```bash
+curl -X PUT http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products/3 \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "Headphones",
+        "description": "Noise-cancelling headphones",
+        "price": 180.0,
+        "stockQuantity": 45
+      }'
+```
+
+**Sample Response:**
+```json
+{
+  "id": "3",
+  "name": "Headphones",
+  "description": "Noise-cancelling headphones",
+  "price": 180.0,
+  "stockQuantity": 45
+}
+```
+
+---
+
+### 5️⃣ Delete Product
+
+**URL:**
+```
+DELETE /api/products/{id}
+```
+
+**cURL:**
+```bash
+curl -X DELETE http://<YOUR_SERVER_IP_OR_DOMAIN>:8080/api/products/3
+```
+
+**Sample Response:**
+```json
+{
+  "message": "Product deleted successfully"
+}
+```
+
+---
+
+## Notes
+
+- Make sure your Spring Boot app is running before testing the endpoints.
+- Replace `<YOUR_SERVER_IP_OR_DOMAIN>` with `localhost:8080` for local testing.
+- Use tools like **Postman** or **cURL** to interact with the API.
